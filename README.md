@@ -25,6 +25,10 @@ The JSON file store is intended for local and single-instance use. For multiple 
 
 ## API
 
+API requests are logged by the request proxy in `src/proxy.ts`. Each request and
+response includes an `x-request-id` header for tracing. The proxy also adds
+basic security headers to API responses.
+
 Successful responses use `{ "data": ..., "error": null }`. List responses also include pagination metadata. Errors use `{ "data": null, "error": { "code": "...", "message": "...", "fields": {} } }` and an appropriate HTTP status.
 
 - `GET /api/inventory?q=&category=&status=&page=1&pageSize=10` searches and paginates items. `pageSize` is capped at 100.
