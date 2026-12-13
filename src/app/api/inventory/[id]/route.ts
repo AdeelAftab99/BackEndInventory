@@ -1,11 +1,22 @@
 import { NextRequest } from "next/server";
 import { fail, respond } from "@/lib/api-response";
-import { updateInventory } from "@/lib/inventory-store";
+import { listInventory, updateInventory } from "@/lib/inventory-store";
 import { validateInventoryInput } from "@/lib/inventory-validation";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-export async function PATCH(request: NextRequest, context: RouteContext) {
+export async function GET(_request: NextRequest, context: RouteContext) {
+  const { id } = await context.params;
+  const items = await listInventory();
+  const item = items.find((entry) => entry.id === id);
+  if (!item) return fail("NOT_FOUND", "Inventory item was not found.", 404);
+  return respond(item);
+}
+
+async function replaceInventoryItem(
+  request: NextRequest,
+  context: RouteContext,
+) {
   let body: unknown;
   try {
     body = await request.json();
@@ -47,6 +58,14 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       sku: "This SKU is already in use.",
     });
   return respond(result.item);
+}
+
+export async function PUT(request: NextRequest, context: RouteContext) {
+  return replaceInventoryItem(request, context);
+}
+
+export async function PATCH(request: NextRequest, context: RouteContext) {
+  return replaceInventoryItem(request, context);
 }
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {

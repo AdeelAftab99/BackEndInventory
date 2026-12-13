@@ -33,9 +33,12 @@ Successful responses use `{ "data": ..., "error": null }`. List responses also i
 
 - `GET /api/inventory?q=&category=&status=&page=1&pageSize=10` searches and paginates items. `pageSize` is capped at 100.
 - `POST /api/inventory` creates an item and returns `201`.
-- `PATCH /api/inventory/:id` replaces an item's editable fields.
+- `GET /api/inventory/:id` retrieves an item.
+- `PUT /api/inventory/:id` replaces an item's editable fields. `PATCH` remains supported for compatibility.
 - `DELETE /api/inventory/:id` removes an item.
 - `GET /api/dashboard` returns item count, units, stock value, stock alerts, and category counts.
+- `GET /api/users` lists users; `POST /api/users` creates one.
+- `GET /api/users/:id` retrieves a user; `PUT /api/users/:id` replaces their name and email; `DELETE /api/users/:id` removes them.
 
 Create and update bodies use this shape:
 
@@ -51,3 +54,15 @@ Create and update bodies use this shape:
   "location": "A-01-04"
 }
 ```
+
+User create and update bodies use this shape:
+
+```json
+{
+  "name": "Alex Morgan",
+  "email": "alex@example.com"
+}
+```
+
+User names and email addresses are validated, and email addresses must be unique.
+User records are stored in `data/users.json` and created on first access.

@@ -65,7 +65,7 @@ export async function saveInventory(input: InventoryInput, id?: string) {
   return request<InventoryItem>(
     id ? `/api/inventory/${id}` : "/api/inventory",
     {
-      method: id ? "PATCH" : "POST",
+      method: id ? "PUT" : "POST",
       body: JSON.stringify(input),
     },
   );
